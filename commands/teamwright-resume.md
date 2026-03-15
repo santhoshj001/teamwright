@@ -4,19 +4,19 @@ description: >
   Recover an interrupted or stalled Claude Code agent team. Reads persisted task
   state from ~/.claude/tasks/<name>/, team config from ~/.claude/teams/<name>/config.json,
   and phase checkpoint from .claude/team-state.json. Presents a recovery summary and
-  spawns replacement teammates for stalled tasks. Usage: /team-resume <team-name>
+  spawns replacement teammates for stalled tasks. Usage: /teamwright-resume <team-name>
   (no args = lists available teams).
 ---
 
-# /team-resume
+# /teamwright-resume
 
 Recover an interrupted Claude Code agent team from persisted state.
 
 ## Usage
 
 ```
-/team-resume <team-name>   — recover a specific team
-/team-resume               — list all available teams
+/teamwright-resume <team-name>   — recover a specific team
+/teamwright-resume               — list all available teams
 ```
 
 ---
@@ -27,7 +27,7 @@ Recover an interrupted Claude Code agent team from persisted state.
 
 If no team name provided:
 - Glob `~/.claude/teams/*/config.json` — list all teams with their creation dates
-- Show: "Available teams: [list]. Run /team-resume <team-name> to recover one."
+- Show: "Available teams: [list]. Run /teamwright-resume <team-name> to recover one."
 - Stop.
 
 If team name provided, validate:

@@ -1,15 +1,23 @@
 {
-  "name": "team-architect",
+  "name": "teamwright",
   "owner": {
     "name": "santhoshj"
   },
   "plugins": [
     {
-      "name": "team-architect",
+      "name": "teamwright",
       "source": "./",
       "description": "Multi-agent team builder. Plans, designs, creates, and launches complete Claude Code agent teams from a single goal.",
-      "agents": ["./agents/team-architect.md", "./agents/team-reviewer.md", "./agents/team-critic.md", "./agents/team-clarity.md"],
-      "commands": ["./commands/team-resume.md", "./commands/team-status.md"]
+      "agents": [
+        "./agents/teamwright.md",
+        "./agents/team-reviewer.md",
+        "./agents/team-critic.md",
+        "./agents/team-clarity.md"
+      ],
+      "commands": [
+        "./commands/teamwright-resume.md",
+        "./commands/teamwright-status.md"
+      ]
     }
   ]
 }

@@ -3,18 +3,18 @@ name: team-status
 description: >
   Show the current state of an active or named Claude Code agent team. Displays
   task completion, active teammates, blockedBy dependency status, and output
-  directory contents. Usage: /team-status [team-name] (no args = active team).
+  directory contents. Usage: /teamwright-status [team-name] (no args = active team).
 ---
 
-# /team-status
+# /teamwright-status
 
 Show the live status of a Claude Code agent team.
 
 ## Usage
 
 ```
-/team-status             — show active team status
-/team-status <name>      — show status for a specific team by name
+/teamwright-status             — show active team status
+/teamwright-status <name>      — show status for a specific team by name
 ```
 
 ---
@@ -25,7 +25,7 @@ Show the live status of a Claude Code agent team.
 
 If no name provided:
 - Read `.claude/team-state.json` → get `team_name`
-- If no team-state.json: "No active team found in this directory. Run /team-resume to recover a named team."
+- If no team-state.json: "No active team found in this directory. Run /teamwright-resume to recover a named team."
 
 If name provided:
 - Check `~/.claude/teams/<name>/config.json` exists
@@ -78,6 +78,6 @@ Agents Created:
 
 After the status table, show any actionable warnings:
 
-- **Empty output dir for a completed role:** "Warning: <role> task is 'completed' but output dir is empty — possible phantom completion. Run /team-resume to investigate."
+- **Empty output dir for a completed role:** "Warning: <role> task is 'completed' but output dir is empty — possible phantom completion. Run /teamwright-resume to investigate."
 - **Idle teammate with pending tasks:** "Note: <role> is idle but has pending tasks. Check if they are blocked."
-- **All tasks complete, team not marked launched:** "All tasks done. Did you mean to run /team-status to close out the team?"
+- **All tasks complete, team not marked launched:** "All tasks done. Did you mean to run /teamwright-status to close out the team?"
