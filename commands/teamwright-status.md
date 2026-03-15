@@ -1,9 +1,9 @@
 ---
-name: team-status
 description: >
   Show the current state of an active or named Claude Code agent team. Displays
   task completion, active teammates, blockedBy dependency status, and output
   directory contents. Usage: /teamwright-status [team-name] (no args = active team).
+argument-hint: [team-name]
 ---
 
 # /teamwright-status

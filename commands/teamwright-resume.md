@@ -1,11 +1,11 @@
 ---
-name: team-resume
 description: >
   Recover an interrupted or stalled Claude Code agent team. Reads persisted task
   state from ~/.claude/tasks/<name>/, team config from ~/.claude/teams/<name>/config.json,
   and phase checkpoint from .claude/team-state.json. Presents a recovery summary and
   spawns replacement teammates for stalled tasks. Usage: /teamwright-resume <team-name>
   (no args = lists available teams).
+argument-hint: <team-name>
 ---
 
 # /teamwright-resume
