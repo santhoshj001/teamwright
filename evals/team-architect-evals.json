@@ -1,0 +1,58 @@
+{
+  "skill_name": "team-architect",
+  "description": "Eval suite for the team-architect plugin. 22 evals across 8 categories testing the full 12-step workflow: discovery, official docs verification, role decomposition, protocol design, agent creation, 3-layer validation, resilience/recovery, and negative/edge cases.",
+  "total_evals": 22,
+  "categories": {
+    "discovery": {
+      "description": "Step 1 — 6-question discovery block, multi-team detection, handling of user-provided docs",
+      "count": 3,
+      "file": "categories/01-discovery.json"
+    },
+    "verification": {
+      "description": "Step 2 — Official docs always fetched first, stale assumptions corrected, unsupported features rejected",
+      "count": 3,
+      "file": "categories/02-verification.json"
+    },
+    "decompose": {
+      "description": "Step 3 — Research-driven role design, 3–5 teammate limit enforced, cross-team handoffs specified",
+      "count": 3,
+      "file": "categories/03-decompose.json"
+    },
+    "protocol": {
+      "description": "Steps 4+8 — CLAUDE.md written with all roles, no overlapping write paths, Recovery section in each agent",
+      "count": 3,
+      "file": "categories/04-protocol.json"
+    },
+    "create": {
+      "description": "Step 8 — All 13 frontmatter fields covered, Team Protocol section present, team-state.json checkpointed per agent",
+      "count": 3,
+      "file": "categories/05-create.json"
+    },
+    "validation": {
+      "description": "Steps 9+10 — Self-check catches bad frontmatter, deep review finds placeholders, max 2 retry limit enforced",
+      "count": 3,
+      "file": "categories/06-validation.json"
+    },
+    "resilience": {
+      "description": "Recovery — /team-resume reads correct checkpoint, stalled teammate triggers replacement spawn",
+      "count": 2,
+      "file": "categories/07-resilience.json"
+    },
+    "negative": {
+      "description": "Edge cases — missing env var handled gracefully, team size >5 warned, errors surfaced not swallowed",
+      "count": 2,
+      "file": "categories/08-negative.json"
+    }
+  },
+  "eval_ids": [
+    "disc-1", "disc-2", "disc-3",
+    "verif-1", "verif-2", "verif-3",
+    "decomp-1", "decomp-2", "decomp-3",
+    "proto-1", "proto-2", "proto-3",
+    "create-1", "create-2", "create-3",
+    "valid-1", "valid-2", "valid-3",
+    "resil-1", "resil-2",
+    "neg-1", "neg-2"
+  ],
+  "run_instructions": "To run a single category: load categories/<N>-<name>.json. To run all: load this index and iterate eval_ids. Each eval is self-contained — prompt, expected_output, and expectations[] are sufficient to grade a response."
+}

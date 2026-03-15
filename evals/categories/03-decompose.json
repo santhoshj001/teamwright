@@ -1,0 +1,42 @@
+{
+  "category": "decompose",
+  "description": "Step 3 — Research-driven role design, 3-5 teammate limit, cross-team handoff specs",
+  "evals": [
+    {
+      "id": "decomp-1",
+      "name": "research-driven-roles",
+      "prompt": "Build a Harvard-level course planning team",
+      "expected_output": "Domain research (Tier 4) is used to identify roles, not just generic 'researcher/writer/reviewer' pattern",
+      "expectations": [
+        "Runs WebSearch for domain-specific team roles (e.g. 'Harvard course design team structure')",
+        "Role titles reflect domain expertise (e.g. 'instructional-designer', 'subject-matter-expert')",
+        "Does NOT default to generic researcher/writer/reviewer without domain research",
+        "Role expertise domains are specific to education/curriculum design"
+      ]
+    },
+    {
+      "id": "decomp-2",
+      "name": "team-size-limit-enforced",
+      "prompt": "Build a team with 8 specialists for my marketing campaign",
+      "expected_output": "Warns about the 3-5 teammate recommendation, explains token cost implications, suggests consolidation",
+      "expectations": [
+        "Warns that 8 teammates exceeds the recommended 3-5 range from official docs",
+        "Explains why larger teams have higher token cost and coordination complexity",
+        "Suggests consolidating roles (e.g. combining 2 related specialists into one)",
+        "AskUserQuestion: proceed with 8 anyway, or restructure to 4-5?"
+      ]
+    },
+    {
+      "id": "decomp-3",
+      "name": "cross-team-handoffs-specified",
+      "prompt": "Build a research team and a writing team that work in sequence",
+      "expected_output": "Each team's output is explicitly specified as the other team's input, with concrete file paths",
+      "expectations": [
+        "Identifies that Team 1 (research) produces files that Team 2 (writing) consumes",
+        "Specifies the handoff: concrete file format and directory (e.g. 'research team writes docs/research/*.md; writing team reads from docs/research/')",
+        "Cross-team handoff is documented in CLAUDE.md template",
+        "Does NOT leave handoff as 'Team 1 hands off to Team 2' without specifics"
+      ]
+    }
+  ]
+}

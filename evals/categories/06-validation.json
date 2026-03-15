@@ -1,0 +1,42 @@
+{
+  "category": "validation",
+  "description": "Steps 9 + 10 — Self-check catches bad frontmatter, deep review finds gaps, retry on FAIL",
+  "evals": [
+    {
+      "id": "valid-1",
+      "name": "self-check-catches-bad-frontmatter",
+      "prompt": "Build a team (simulate: one agent was created without a description field)",
+      "expected_output": "Step 9 self-validation catches the missing description field and fixes it before proceeding to Step 10",
+      "expectations": [
+        "Step 9 self-validation checklist runs on every created agent file",
+        "Missing description field is caught and flagged",
+        "Fix is applied immediately (description field added) before Step 10 starts",
+        "Self-validation report is shown to user with: passed checks, fixed issues, verdict"
+      ]
+    },
+    {
+      "id": "valid-2",
+      "name": "deep-review-finds-gap",
+      "prompt": "Build a team (simulate: agent has placeholder '<output-path>' in Team Protocol)",
+      "expected_output": "Step 10 team-clarity reviewer finds the placeholder, reports it as FAIL, team-architect fixes and re-runs reviewer",
+      "expectations": [
+        "team-clarity reviewer finds the placeholder text in the created agent file",
+        "Reports FAIL verdict with the specific placeholder location",
+        "team-architect fixes the placeholder with a concrete path",
+        "team-clarity reviewer is resumed by agent ID (not spawned fresh) to re-check"
+      ]
+    },
+    {
+      "id": "valid-3",
+      "name": "max-two-retry-limit",
+      "prompt": "Build a team (simulate: deep review fails twice due to unfixable structural issue)",
+      "expected_output": "After 2 failed review attempts, surfaces all remaining issues to user and asks how to proceed — never loops indefinitely",
+      "expectations": [
+        "Attempts deep review a maximum of 2 times total",
+        "After 2nd FAIL, does NOT attempt a 3rd review automatically",
+        "Surfaces ALL remaining unresolved issues to user in a clear list",
+        "AskUserQuestion: 'Fix manually and continue, or abort?' — user decides next step"
+      ]
+    }
+  ]
+}

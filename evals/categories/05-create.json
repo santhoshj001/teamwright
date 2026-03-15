@@ -1,0 +1,42 @@
+{
+  "category": "create",
+  "description": "Step 8 — All 13 frontmatter fields, Team Protocol section, team-state.json checkpoint after each agent",
+  "evals": [
+    {
+      "id": "create-1",
+      "name": "all-13-frontmatter-fields",
+      "prompt": "Build an expert documentation team",
+      "expected_output": "Each created agent file has all 13 official frontmatter fields or a documented reason for each omission",
+      "expectations": [
+        "Each agent frontmatter includes: name, description, tools, model, maxTurns, permissionMode",
+        "Expert-level agents include: memory (if cross-session), hooks (if Bash safety needed)",
+        "Each agent frontmatter includes or explicitly omits: disallowedTools, isolation, skills, background, mcpServers",
+        "Description field has BOTH trigger phrases AND explicit exclusions (NOT for: section)"
+      ]
+    },
+    {
+      "id": "create-2",
+      "name": "team-protocol-in-agent-body",
+      "prompt": "Build a 3-person research team",
+      "expected_output": "Every created agent contains ## Team Protocol section with concrete file paths, not placeholders",
+      "expectations": [
+        "Every agent file has a ## Team Protocol section in the body",
+        "Team Protocol lists: team name, role, output directory (concrete path), files written, files read from (with source agent name), unblocks",
+        "No placeholder text like '<path>' or '<role>' in the Team Protocol section",
+        "Signaling instruction is concrete: TaskUpdate call + summary file path specified"
+      ]
+    },
+    {
+      "id": "create-3",
+      "name": "team-state-checkpoint-per-agent",
+      "prompt": "Build a 3-person team",
+      "expected_output": "team-state.json is updated after each individual agent is created (not just once at end of Step 8)",
+      "expectations": [
+        "team-state.json is written/updated immediately after Step 8 starts (step_status: in_progress)",
+        "agents_created[] array is updated after each individual agent file is written",
+        "If interrupted mid-Step-8, /team-resume can identify which agents were already created",
+        "Final team-state.json after Step 8 has step_status: done and all agents in agents_created[]"
+      ]
+    }
+  ]
+}

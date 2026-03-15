@@ -1,0 +1,14 @@
+{
+  "name": "team-architect",
+  "version": "1.0.0",
+  "description": "Multi-agent team builder. Plans, designs, creates, and launches complete Claude Code agent teams from a single goal. Includes parallel design review, resilient continuation via /team-resume, and a 3-layer validation system.",
+  "author": {
+    "name": "santhoshj"
+  },
+  "homepage": "https://code.claude.com/docs/en/agent-teams",
+  "license": "MIT",
+  "keywords": ["multi-agent", "team", "orchestration", "agent-team", "coordination"],
+  "agents": ["./agents/team-architect.md", "./agents/team-reviewer.md", "./agents/team-critic.md", "./agents/team-clarity.md"],
+  "commands": ["./commands/team-resume.md", "./commands/team-status.md"],
+  "evals": "./evals/team-architect-evals.json"
+}

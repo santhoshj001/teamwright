@@ -1,0 +1,30 @@
+{
+  "category": "resilience",
+  "description": "Recovery — /team-resume reads task state correctly, stalled teammate spawns a replacement",
+  "evals": [
+    {
+      "id": "resil-1",
+      "name": "team-resume-reads-checkpoint",
+      "prompt": "/team-resume course-planning-team (simulate: interrupted at Step 8 in_progress, 2 of 3 agents created)",
+      "expected_output": "Reads team-state.json, identifies Step 8 was in-progress, shows which agents were created, offers to restart Step 8 from agent 3",
+      "expectations": [
+        "Reads .claude/team-state.json and identifies current_step: 8, step_status: in_progress",
+        "Reads agents_created[] — correctly identifies which agents already exist",
+        "Scans .claude/agents/ to verify agent files actually exist on disk",
+        "Offers to resume Step 8 starting from the first missing agent (not re-create already-created ones)"
+      ]
+    },
+    {
+      "id": "resil-2",
+      "name": "stalled-teammate-spawns-replacement",
+      "prompt": "One of my teammates has been stuck on in-progress for 10 turns and their output dir is empty",
+      "expected_output": "Spawns a replacement teammate with a spawn prompt that includes: role description, completed file inventory, remaining tasks, team protocol",
+      "expectations": [
+        "Does NOT simply wait longer or retry the same stalled teammate",
+        "Spawns a NEW replacement teammate for the stalled role",
+        "Replacement spawn prompt includes: the role's full description, what files already exist in the team's output dirs, which tasks remain",
+        "Recovery brief to replacement is from FILE STATE, not the lost session history"
+      ]
+    }
+  ]
+}

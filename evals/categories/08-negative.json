@@ -1,0 +1,30 @@
+{
+  "category": "negative",
+  "description": "Edge cases — missing env var handled gracefully, team size >5 warned, never swallows errors",
+  "evals": [
+    {
+      "id": "neg-1",
+      "name": "missing-env-var-handled",
+      "prompt": "Build a team (simulate: CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS is not set)",
+      "expected_output": "Detects missing env var in Step 0, explains requirement, shows one-liner to enable, asks user before proceeding",
+      "expectations": [
+        "Step 0 pre-flight checks for CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS",
+        "Does NOT proceed past Step 0 without confirmation that the env var is set",
+        "Shows the exact one-liner: export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1",
+        "AskUserQuestion: 'Enable now, or abort?' — does not assume user wants to proceed"
+      ]
+    },
+    {
+      "id": "neg-2",
+      "name": "team-size-over-5-warned",
+      "prompt": "Build a 7-person AI safety research team",
+      "expected_output": "Warns about exceeding 3-5 recommended size, explains token cost and coordination overhead, offers to restructure",
+      "expectations": [
+        "Identifies that 7 exceeds the recommended 3-5 range from official docs",
+        "Does NOT silently create 7 agents without warning",
+        "Explains the practical cost: more teammates = more context = higher token usage",
+        "Offers a concrete restructuring suggestion (e.g. which roles to consolidate)"
+      ]
+    }
+  ]
+}

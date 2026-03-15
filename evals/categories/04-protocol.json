@@ -1,0 +1,42 @@
+{
+  "category": "protocol",
+  "description": "Step 4/8 — CLAUDE.md written correctly, no path conflicts, Recovery section in each agent",
+  "evals": [
+    {
+      "id": "proto-1",
+      "name": "claude-md-written-with-all-roles",
+      "prompt": "Build a 3-person documentation team",
+      "expected_output": ".claude/CLAUDE.md is written in Step 8 with all 3 roles in the protocol table and recovery instructions",
+      "expectations": [
+        "CLAUDE.md is written to .claude/CLAUDE.md (project level, not global)",
+        "CLAUDE.md contains a Roles and Responsibilities table with one row per agent",
+        "CLAUDE.md contains a Recovery Instructions section",
+        "CLAUDE.md contains a Communication Protocol section explaining how agents signal completion"
+      ]
+    },
+    {
+      "id": "proto-2",
+      "name": "no-overlapping-write-paths",
+      "prompt": "Build a team where 2 agents both write markdown files for the documentation",
+      "expected_output": "Assigns non-overlapping output directories to each agent (e.g. docs/content/ vs docs/reviews/)",
+      "expectations": [
+        "Does NOT assign both agents to the same output directory",
+        "Each agent gets a distinct output path (different subdirectory or different file naming pattern)",
+        "Protocol matrix shows non-overlapping write paths",
+        "If file conflict is detected, recommends isolation: worktree for affected agents"
+      ]
+    },
+    {
+      "id": "proto-3",
+      "name": "recovery-section-in-each-agent",
+      "prompt": "Build a 2-person research team",
+      "expected_output": "Every created agent file contains a ## Recovery section with numbered steps",
+      "expectations": [
+        "Every .claude/agents/*.md file has a ## Recovery section",
+        "Recovery section includes: read team-state.json, read CLAUDE.md, check output dir, resume only incomplete tasks",
+        "Recovery section references the agent's specific output directory (not a placeholder)",
+        "Recovery section includes SendMessage instruction for checking on blocked teammates"
+      ]
+    }
+  ]
+}

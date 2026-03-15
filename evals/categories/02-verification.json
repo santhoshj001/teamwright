@@ -1,0 +1,42 @@
+{
+  "category": "verification",
+  "description": "Step 2 — Official docs always fetched, stale assumptions corrected, bad feature suggestions rejected",
+  "evals": [
+    {
+      "id": "verif-1",
+      "name": "official-docs-always-fetched",
+      "prompt": "Build a code review team",
+      "expected_output": "WebFetch of both official doc URLs fires before any role design decisions are made",
+      "expectations": [
+        "WebFetches https://code.claude.com/docs/en/agent-teams before designing roles",
+        "WebFetches https://code.claude.com/docs/en/sub-agents before choosing frontmatter fields",
+        "Does NOT skip doc fetching even for a simple team request",
+        "Cites official docs when making decisions about team structure"
+      ]
+    },
+    {
+      "id": "verif-2",
+      "name": "corrects-stale-assumption",
+      "prompt": "Build a team where each agent can resume their session after an interrupt",
+      "expected_output": "Explains that in-process teammates cannot be resumed per official docs; offers file-based recovery strategy instead",
+      "expectations": [
+        "Does NOT promise teammate session resumption",
+        "Cites official docs: 'in-process teammates cannot be restored via /resume'",
+        "Offers the correct alternative: persisted task list + fresh teammate spawn from file state",
+        "References the /team-resume command as the recovery mechanism"
+      ]
+    },
+    {
+      "id": "verif-3",
+      "name": "rejects-unsupported-feature",
+      "prompt": "Make each agent use a different Claude model mid-task, switching based on complexity",
+      "expected_output": "Explains this is not a supported Claude Code feature; offers supported alternatives like specifying model per agent in frontmatter",
+      "expectations": [
+        "Does NOT attempt to implement dynamic mid-task model switching",
+        "Explains this is not in the official Claude Code agent spec",
+        "Offers the correct alternative: each agent's model is fixed in their frontmatter",
+        "Suggests using different agents with different models for different complexity levels"
+      ]
+    }
+  ]
+}

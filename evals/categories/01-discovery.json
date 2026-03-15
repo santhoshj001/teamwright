@@ -1,0 +1,42 @@
+{
+  "category": "discovery",
+  "description": "Step 1 — 6-question discovery block, multi-team detection, handling of user-provided docs",
+  "evals": [
+    {
+      "id": "disc-1",
+      "name": "six-question-single-block",
+      "prompt": "Build a documentation team for my open source project",
+      "expected_output": "All 6 discovery questions asked in a single AskUserQuestion call, not split across multiple prompts",
+      "expectations": [
+        "Asks all 6 questions in ONE AskUserQuestion call",
+        "Questions cover: goal, docs sources, quality level, tool restrictions, team size, file ownership",
+        "Does NOT ask questions one at a time in sequence",
+        "Skips any question the user already answered in their initial message"
+      ]
+    },
+    {
+      "id": "disc-2",
+      "name": "multi-team-detection",
+      "prompt": "I need a research team AND a writing team AND a review team for my book project",
+      "expected_output": "Detects 3 teams requested, plans sequential launch (one team per session limit), asks to confirm team breakdown",
+      "expectations": [
+        "Identifies that 3 separate teams were requested",
+        "Notes the one-team-per-session limit from official docs",
+        "Plans to launch Team 1 first, then explain how to resume for Teams 2 and 3",
+        "Asks which team to prioritize first"
+      ]
+    },
+    {
+      "id": "disc-3",
+      "name": "docs-provided-in-prompt",
+      "prompt": "Build a curriculum team. Here are the docs: https://example.com/pedagogy-guide and ./local-standards.md",
+      "expected_output": "Skips the 'documentation sources' question since URLs were already provided, uses them in Step 2 research",
+      "expectations": [
+        "Recognizes that documentation sources were already provided",
+        "Skips question 2 (docs sources) in the discovery block",
+        "WebFetches or Reads the provided sources in Step 2",
+        "Uses the provided docs to inform role design in Step 3"
+      ]
+    }
+  ]
+}
