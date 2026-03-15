@@ -1,23 +1,22 @@
 {
   "name": "teamwright",
+  "description": "Multi-agent team builder for Claude Code",
   "owner": {
-    "name": "santhoshj"
+    "name": "santhoshj",
+    "url": "https://github.com/santhoshj001"
   },
   "plugins": [
     {
       "name": "teamwright",
       "source": "./",
-      "description": "Multi-agent team builder. Plans, designs, creates, and launches complete Claude Code agent teams from a single goal.",
-      "agents": [
-        "./agents/teamwright.md",
-        "./agents/team-reviewer.md",
-        "./agents/team-critic.md",
-        "./agents/team-clarity.md"
-      ],
-      "commands": [
-        "./commands/teamwright-resume.md",
-        "./commands/teamwright-status.md"
-      ]
+      "description": "Plans, designs, creates, and launches complete Claude Code agent teams from a single goal. 12-step orchestration, 3-layer validation, resilient recovery via /teamwright-resume.",
+      "version": "1.0.0",
+      "author": {
+        "name": "santhoshj",
+        "url": "https://github.com/santhoshj001"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/santhoshj001/teamwright"
     }
   ]
 }
