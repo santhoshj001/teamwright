@@ -1,6 +1,6 @@
 {
-  "skill_name": "team-architect",
-  "description": "Eval suite for the team-architect plugin. 22 evals across 8 categories testing the full 12-step workflow: discovery, official docs verification, role decomposition, protocol design, agent creation, 3-layer validation, resilience/recovery, and negative/edge cases.",
+  "skill_name": "teamwright",
+  "description": "Eval suite for the teamwright plugin. 22 evals across 8 categories testing the full 12-step workflow: discovery, official docs verification, role decomposition, protocol design, agent creation, 3-layer validation, resilience/recovery, and negative/edge cases.",
   "total_evals": 22,
   "categories": {
     "discovery": {

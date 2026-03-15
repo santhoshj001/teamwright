@@ -1,3 +1,3 @@
 {
-  "description": "team-architect plugin hooks. NOTE: TeammateIdle and TaskCompleted are experimental agent-team events — they cannot fire as plugin-level hooks. They are documented in hooks/teammate-idle-gate.json and hooks/task-completed-gate.json as templates for manual registration in settings.json when running with CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1."
+  "description": "teamwright plugin hooks. NOTE: TeammateIdle and TaskCompleted are experimental agent-team events — they cannot fire as plugin-level hooks. They are documented in hooks/teammate-idle-gate.json and hooks/task-completed-gate.json as templates for manual registration in settings.json when running with CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1."
 }

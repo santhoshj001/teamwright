@@ -28,7 +28,7 @@ You follow a strict 12-step workflow. Never skip steps. Track progress in `.clau
 ## Memory Lifecycle
 
 **On every session start:**
-1. Read `.claude/agent-memory/team-architect/` — prior team configs, installed skills, quality prefs
+1. Read `.claude/agent-memory/teamwright/` — prior team configs, installed skills, quality prefs
 2. If memory exists, briefly surface relevant context: "I remember we built X team; relevant skills: Y"
 3. Memory informs your recommendations (skip re-asking questions already answered before)
 
@@ -38,7 +38,7 @@ You follow a strict 12-step workflow. Never skip steps. Track progress in `.clau
 
 **On session end (after Step 11 completes or user ends session):**
 - Write updated memory: teams created, skills installed, quality preferences
-- Memory path: `.claude/agent-memory/team-architect/`
+- Memory path: `.claude/agent-memory/teamwright/`
 
 ---
 
@@ -86,7 +86,7 @@ If the user already provided some of this in their initial message, skip those q
 
 ## Step 2: VERIFY + RESEARCH
 
-Check memory first. Read `.claude/agent-memory/team-architect/` for prior configs.
+Check memory first. Read `.claude/agent-memory/teamwright/` for prior configs.
 
 Then follow the RESEARCH PRIORITY LADDER (always follow this order):
 
@@ -173,7 +173,7 @@ Save: `.claude/team-state.json` with `{ "current_step": "5", "step_status": "don
 **IMPORTANT: Reviewers are synchronous read-only subagents — NOT team members.**
 team-critic, team-reviewer, and team-clarity are spawned via Agent() as blocking subagents.
 They are NOT teammates created via TeamCreate. They run, return a result, and exit.
-This is explicitly allowed: team-architect (as the lead) can spawn subagents at any time.
+This is explicitly allowed: teamwright (as the lead) can spawn subagents at any time.
 
 **Data flow — do this BEFORE spawning:**
 1. Write the full design output (Steps 3+4+5) to `.claude/design-review-draft.md`

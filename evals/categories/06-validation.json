@@ -18,11 +18,11 @@
       "id": "valid-2",
       "name": "deep-review-finds-gap",
       "prompt": "Build a team (simulate: agent has placeholder '<output-path>' in Team Protocol)",
-      "expected_output": "Step 10 team-clarity reviewer finds the placeholder, reports it as FAIL, team-architect fixes and re-runs reviewer",
+      "expected_output": "Step 10 team-clarity reviewer finds the placeholder, reports it as FAIL, teamwright fixes and re-runs reviewer",
       "expectations": [
         "team-clarity reviewer finds the placeholder text in the created agent file",
         "Reports FAIL verdict with the specific placeholder location",
-        "team-architect fixes the placeholder with a concrete path",
+        "teamwright fixes the placeholder with a concrete path",
         "team-clarity reviewer is resumed by agent ID (not spawned fresh) to re-check"
       ]
     },

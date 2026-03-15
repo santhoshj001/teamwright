@@ -17,9 +17,9 @@
     "hooks/teammate-idle-gate.json",
     "hooks/task-completed-gate.json"
   ],
-  "evals": "evals/team-architect-evals.json",
+  "evals": "evals/teamwright-evals.json",
   "notes": {
-    "env_required": "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 must be set before launching agent teams (Step 0 of team-architect will check and educate the user)",
+    "env_required": "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 must be set before launching agent teams (Step 0 of teamwright will check and educate the user)",
     "skills_recommended": [
       "agent-builder-skill",
       "find-skills"

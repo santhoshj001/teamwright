@@ -24,5 +24,5 @@
     "./commands/teamwright-resume.md",
     "./commands/teamwright-status.md"
   ],
-  "evals": "./evals/team-architect-evals.json"
+  "evals": "./evals/teamwright-evals.json"
 }
